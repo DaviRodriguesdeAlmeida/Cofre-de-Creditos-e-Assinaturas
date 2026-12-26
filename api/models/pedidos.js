@@ -1,4 +1,5 @@
-const connection = require("../database/db")
+const pool = require("../database/db")
+
 
 class pedidosModel {
     static async all(){
@@ -21,3 +22,5 @@ class pedidosModel {
 
     }
 }
+
+module.exports = pedidosModel

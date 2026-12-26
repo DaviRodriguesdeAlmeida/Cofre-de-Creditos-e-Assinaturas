@@ -1,6 +1,7 @@
+const pool = require("../database/db")
+
 class usuariosModel {
     static async all(){
-        const 
     }
 
     static async get(id){
@@ -19,3 +20,6 @@ class usuariosModel {
 
     }
 }
+
+
+module.exports = usuariosModel
