@@ -12,10 +12,8 @@ app.get("/health", (req, res) => {
 })
 
 app.use((req, res) => {
-    throw new NotFoundError( 
-        `Rota nao encontrada: ${req.method} ${req.originalUrl}`, 
-        {   code: "ROUTE_NOT_FOUND" }
-    )
+    const message = `Rota nao encontrada: ${req.method} ${req.originalUrl}`
+    throw new NotFoundError( message, {code: "ROUTE_NOT_FOUND"})
 })
 
 app.use(erroHandler)
