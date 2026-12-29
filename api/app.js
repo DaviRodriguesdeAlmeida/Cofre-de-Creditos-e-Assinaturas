@@ -1,4 +1,6 @@
 const express = require("express")
+const erroHandler = require("./middlewares/erroHandler")
+const { NotFoundError } = require("./configs/errors")
 const cors = require("cors")
 const app = express()
 
@@ -10,7 +12,10 @@ app.get("/health", (req, res) => {
 })
 
 app.use((req, res) => {
-return res.status(404).json({error: "Rota nao encontrada"})
+    const message = `Rota nao encontrada: ${req.method} ${req.originalUrl}`
+    throw new NotFoundError( message, {code: "ROUTE_NOT_FOUND"})
 })
+
+app.use(erroHandler)
 
 module.exports = app
