@@ -1,0 +1,39 @@
+@url = http://localhost:3000
+
+### Servidor está no ar?
+GET {{url}}/health
+
+### Login certo (use um usuário que exista no seu banco)
+# @name login
+POST {{url}}/usuarios/login
+Content-Type: application/json
+
+{
+  "email": "davirralmeida@gmail.com",
+  "senha": "123456789"
+}
+
+### Sem email (espera 422)
+POST {{url}}/usuarios/login
+Content-Type: application/json
+
+{ "senha": "abc123" }
+
+### Senha curta (espera 422)
+POST {{url}}/usuarios/login
+Content-Type: application/json
+
+{ "email": "teste@teste.com", "senha": "123456781" }
+
+### Rota que não existe (espera 404)
+GET {{url}}/nada
+
+### cadatro
+POST {{url}}/usuarios/cadastro
+Content-Type: application/json
+
+{
+    "nome":"Davi Rodrigues de Almeida",
+    "email": "davirralmeida@gmail.com",
+    "senha": "123456789"
+}
