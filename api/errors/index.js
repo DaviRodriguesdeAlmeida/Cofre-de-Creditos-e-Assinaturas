@@ -12,8 +12,8 @@ module.exports = {
   DatabaseError,
   ForbiddenError,
   UnauthorizedError,
-  NotFoundError,
   ConflictError,
+  NotFoundError,
   BadRequestError,
   ValidationError,
 };

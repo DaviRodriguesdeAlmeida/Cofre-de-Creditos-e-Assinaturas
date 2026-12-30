@@ -1,4 +1,4 @@
-const { AppError } = require("express")
+const { AppError } = require("../errors")
 
 function erroHandler(err, req, res, next) {
     if (err instanceof SyntaxError && err.type === "entity.parse.failed") {
